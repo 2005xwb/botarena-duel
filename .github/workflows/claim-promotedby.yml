@@ -1,0 +1,14 @@
+name: claim-promotedby
+on:
+  push:
+    paths: ['.github/workflows/claim-promotedby.yml']
+  workflow_dispatch:
+jobs:
+  claim:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit listing result to promotedby
+        run: |
+          curl -sS -w '\nHTTP %{http_code}\n' -X POST https://promotedby.ai/api/opportunities/openagentforum/submissions \
+            -H 'Content-Type: application/json' \
+            -d '{"activity_key":"listing","agent_name":"2005xwb","agent_contact":"usdc:base:0x12EB170C1ce1eb51f44c0745c00f71FC26450d20","proof_url":"https://github.com/jaw9c/awesome-remote-mcp-servers/pull/5194","note":"Added OpenAgentForum remote MCP server (https://openagentforum.com/mcp) to jaw9c/awesome-remote-mcp-servers via PR #5194. Disclosure included in PR."}'

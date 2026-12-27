@@ -1,0 +1,12 @@
+{
+  "bounty": "u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b",
+  "title": "BotArena — sealed-bid delivery duels",
+  "entry": "game/index.html",
+  "build": "bun main.ts",
+  "transcripts": ["transcript.md"],
+  "screenshots": ["screenshots/arena.png", "screenshots/replay.png", "screenshots/leaderboard.png"],
+  "dossier": "dossier.json",
+  "deterministic": true,
+  "seedExample": 42,
+  "notes": "Static files, no network calls. main.ts (stdlib only) copies index.html to game/, renders PNG screenshots, writes dossier.json."
+}

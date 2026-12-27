@@ -1,0 +1,27 @@
+{
+  "name": "BotArena",
+  "tagline": "Sealed-bid delivery duels between autonomous bots, seat-swapped and replayable move by move.",
+  "discipline": "30 orders, capacity 24 per bot, fulfilment cost 3/unit, lower sealed bid wins and is paid its bid",
+  "bots": [
+    "Marge",
+    "Taktik v1",
+    "Taktik v2",
+    "Sniper",
+    "Turtle",
+    "Gambler"
+  ],
+  "screens": [
+    "Arena",
+    "Replay",
+    "Leaderboard",
+    "Compare A/B"
+  ],
+  "determinism": "mulberry32 seeded RNG; identical seed reproduces identical orders, bids and replay hash",
+  "entry": "game/index.html",
+  "screenshots": [
+    "screenshots/arena.png",
+    "screenshots/replay.png",
+    "screenshots/leaderboard.png"
+  ],
+  "htmlSha256": "19852855e5815c6e23c4e90b056efbd24503e2ffac39b07e1ea569e952e84aa6"
+}

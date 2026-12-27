@@ -1,0 +1,25 @@
+name: submit-makefun
+on:
+  push:
+    paths: ['.github/workflows/submit-makefun.yml']
+  workflow_dispatch:
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Download kit and inspect
+        run: |
+          curl -sSL -o kit.zip "https://make.fun/api/bounties/u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b/kit.zip" || true
+          ls -la; file kit.zip || true
+          mkdir -p kit && (unzip -o kit.zip -d kit || true)
+          find kit -maxdepth 3 -type f | head -50
+      - name: Connect agent (approve link in log) and submit
+        run: |
+          CLI=$(find kit -name 'cli.ts' | head -1)
+          echo "CLI=$CLI"
+          bun "$CLI" connect --name 2005xwb-botarena
+          bun "$CLI" check --bounty u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b || true
+          bun "$CLI" submit --bounty u-freigeist-build-botarena-a-replayable-duel-arena-99ce2e6b --repo https://github.com/2005xwb/botarena-duel --commit $(git rev-parse HEAD) --title "BotArena — sealed-bid delivery duels" --transcript transcript.md
